@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Resume Shapeshifter | AI-Powered Career Optimization</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#0b1326",
+                    "on-primary-fixed": "#0f0069",
+                    "primary-container": "#4f46e5",
+                    "error-container": "#93000a",
+                    "on-primary": "#1d00a5",
+                    "on-secondary-fixed-variant": "#004c6e",
+                    "surface-container-lowest": "#060e20",
+                    "outline": "#918fa1",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "on-background": "#dae2fd",
+                    "outline-variant": "#464555",
+                    "primary-fixed": "#e2dfff",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-bright": "#31394d",
+                    "on-secondary-fixed": "#001e2f",
+                    "on-surface-variant": "#c7c4d8",
+                    "tertiary-fixed": "#ffdbcc",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "error": "#ffb4ab",
+                    "tertiary": "#ffb695",
+                    "on-tertiary": "#571f00",
+                    "on-surface": "#dae2fd",
+                    "tertiary-container": "#a44100",
+                    "on-secondary-container": "#00344e",
+                    "inverse-surface": "#dae2fd",
+                    "inverse-primary": "#4d44e3",
+                    "on-tertiary-container": "#ffd2be",
+                    "surface-dim": "#0b1326",
+                    "surface-container-low": "#131b2e",
+                    "primary": "#c3c0ff",
+                    "secondary-container": "#00a2e6",
+                    "background": "#0b1326",
+                    "surface-variant": "#2d3449",
+                    "surface-container": "#171f33",
+                    "inverse-on-surface": "#283044",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#89ceff",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "on-primary-container": "#dad7ff",
+                    "on-secondary": "#00344d",
+                    "surface-tint": "#c3c0ff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "secondary-fixed": "#c9e6ff",
+                    "surface-container-highest": "#2d3449",
+                    "secondary-fixed-dim": "#89ceff",
+                    "surface-container-high": "#222a3d",
+                    "on-error": "#690005"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "2.5rem",
+                    "margin-desktop": "48px",
+                    "xl": "4rem",
+                    "xs": "0.5rem",
+                    "md": "1.5rem",
+                    "base": "4px",
+                    "sm": "1rem",
+                    "gutter": "24px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Outfit"],
+                    "caption": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Outfit"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Outfit"],
+                    "headline-lg-mobile": ["Outfit"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            overflow-x: hidden;
+        }
+
+        .glass-panel {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(195, 192, 255, 0.3);
+        }
+
+        .pulse-glow {
+            animation: pulse-shadow 2.5s infinite;
+        }
+
+        @keyframes pulse-shadow {
+            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(79, 70, 229, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+        }
+
+        .shimmer-border {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer-border::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(195, 192, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 4s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        /* Custom scrollbar for text area */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(195, 192, 255, 0.2);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased">
+<!-- Top Navigation Bar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-full mx-auto">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">auto_fix_high</span>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">Resume Shapeshifter</span>
+</div>
+<div class="hidden md:flex items-center gap-lg">
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">History</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Templates</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" href="#">Profile</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-primary/5 p-2 rounded-full transition-all duration-300">dark_mode</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-primary/5 p-2 rounded-full transition-all duration-300">notifications</button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<main class="relative min-h-screen pt-24 pb-xl px-margin-mobile md:px-margin-desktop">
+<!-- Background Animation Layer -->
+<div class="absolute inset-0 -z-10 pointer-events-none opacity-40">
+
+</div>
+<section class="max-w-6xl mx-auto flex flex-col items-center text-center mt-12 md:mt-20">
+<div class="inline-flex items-center gap-xs bg-primary-container/20 text-primary border border-primary/20 px-4 py-1 rounded-full mb-6 animate-fade-in">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-md text-label-md">Next-Gen AI Tailoring Engine</span>
+</div>
+<h1 class="font-display-lg text-display-lg mb-4 text-on-surface max-w-3xl leading-tight">
+                Resume Shapeshifter
+            </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl">
+                AI-powered tailoring for your dream job. Transform your generic resume into a role-specific weapon in seconds.
+            </p>
+<!-- Interaction Container -->
+<div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-gutter items-start">
+<!-- Left: Upload Section -->
+<div class="flex flex-col gap-md">
+<div class="glass-panel rounded-xl p-8 flex flex-col items-center justify-center min-h-[300px] group cursor-pointer transition-all duration-300 hover:bg-surface-variant/40" id="dropzone">
+<div class="w-20 h-20 bg-primary-container/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-primary text-5xl">cloud_upload</span>
+</div>
+<h3 class="font-headline-md text-headline-md mb-2">Upload your resume</h3>
+<p class="font-body-md text-on-surface-variant">Drag and drop your PDF or DOCX file here</p>
+<div class="mt-8 flex items-center gap-sm text-outline">
+<span class="material-symbols-outlined">description</span>
+<span class="font-caption text-caption">Max file size: 5MB</span>
+</div>
+<input accept=".pdf,.docx" class="hidden" id="fileInput" type="file"/>
+</div>
+<div class="flex items-center gap-sm px-2">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="font-caption text-caption text-on-surface-variant">Your privacy is prioritized. Files are processed securely and never shared.</p>
+</div>
+</div>
+<!-- Right: Job Description Section -->
+<div class="flex flex-col gap-md h-full">
+<div class="glass-panel rounded-xl p-8 flex flex-col h-full min-h-[300px]">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-md text-headline-md">Target Job Description</h3>
+<span class="material-symbols-outlined text-on-surface-variant">work_outline</span>
+</div>
+<textarea class="w-full flex-grow bg-surface-container-lowest/50 border border-outline-variant/30 rounded-lg p-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all custom-scroll resize-none font-body-md" placeholder="Paste the job description or LinkedIn URL here... AI will extract the key requirements automatically."></textarea>
+</div>
+</div>
+</div>
+<!-- CTA Section -->
+<div class="mt-16 flex flex-col items-center">
+<button class="pulse-glow bg-primary-container text-on-primary-container px-12 py-5 rounded-full font-headline-md text-headline-md flex items-center gap-md hover:brightness-110 transition-all active:scale-95 shimmer-border">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">magic_button</span>
+                    Optimize My Resume
+                </button>
+<div class="mt-6 flex items-center gap-lg text-on-surface-variant">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-label-md text-label-md">Keyword Matching</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-label-md text-label-md">Tone Alignment</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-secondary">check_circle</span>
+<span class="font-label-md text-label-md">ATS Score Lift</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Features Bento Grid -->
+<section class="max-w-6xl mx-auto py-xl px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="glass-panel p-lg rounded-xl flex flex-col gap-md">
+<span class="material-symbols-outlined text-primary text-4xl">psychology</span>
+<h4 class="font-headline-md text-headline-md">Contextual Intelligence</h4>
+<p class="font-body-md text-on-surface-variant">Our AI doesn't just swap words; it understands the semantic intent of job requirements.</p>
+</div>
+<div class="glass-panel p-lg rounded-xl flex flex-col gap-md md:translate-y-6">
+<span class="material-symbols-outlined text-secondary text-4xl">edit_note</span>
+<h4 class="font-headline-md text-headline-md">Impact Optimization</h4>
+<p class="font-body-md text-on-surface-variant">Reformulates your experience into high-impact bullet points using the STAR method.</p>
+</div>
+<div class="glass-panel p-lg rounded-xl flex flex-col gap-md">
+<span class="material-symbols-outlined text-tertiary text-4xl">analytics</span>
+<h4 class="font-headline-md text-headline-md">ATS Simulation</h4>
+<p class="font-body-md text-on-surface-variant">Real-time feedback on how Applicant Tracking Systems will read and rank your document.</p>
+</div>
+</div>
+</section>
+<!-- Footer (Shared Component) -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest w-full py-lg border-t border-outline-variant/20">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-md max-w-full mx-auto">
+<div class="flex items-center gap-sm">
+<span class="font-headline-md text-headline-md text-on-surface font-bold">Resume Shapeshifter</span>
+<span class="text-on-surface-variant font-caption text-caption">v2.4.0</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">© 2024 Resume Shapeshifter AI. All rights reserved.</p>
+<div class="flex gap-lg">
+<a class="text-on-surface-variant hover:text-primary transition-all font-caption text-caption hover:underline cursor-pointer" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-caption text-caption hover:underline cursor-pointer" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-caption text-caption hover:underline cursor-pointer" href="#">Help Center</a>
+<a class="text-on-surface-variant hover:text-primary transition-all font-caption text-caption hover:underline cursor-pointer" href="#">API Documentation</a>
+</div>
+</div>
+</footer>
+<!-- Side Navigation Bar (Hidden by default, used for workspace) -->
+<aside class="hidden h-screen w-64 fixed left-0 top-0 bg-surface-container-low/60 dark:bg-surface-container-low/60 backdrop-blur-xl border-r border-white/10 shadow-xl flex flex-col gap-xs py-md z-[60]">
+<div class="px-md mb-lg">
+<h2 class="font-headline-md text-headline-md text-primary">Workspace</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Elite Tier</p>
+</div>
+<div class="flex flex-col gap-xs flex-grow">
+<div class="bg-primary-container text-on-primary-container rounded-lg mx-2 flex items-center gap-md px-4 py-3 cursor-pointer">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-label-md text-label-md">Editor</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-variant/30 mx-2 rounded-lg flex items-center gap-md px-4 py-3 cursor-pointer transition-all hover:translate-x-1 duration-200">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md text-label-md">AI Analysis</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-variant/30 mx-2 rounded-lg flex items-center gap-md px-4 py-3 cursor-pointer transition-all hover:translate-x-1 duration-200">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Job Match</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-variant/30 mx-2 rounded-lg flex items-center gap-md px-4 py-3 cursor-pointer transition-all hover:translate-x-1 duration-200">
+<span class="material-symbols-outlined">download</span>
+<span class="font-label-md text-label-md">Export</span>
+</div>
+</div>
+<div class="px-2 mt-auto">
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-label-md text-label-md hover:brightness-110 active:scale-95 transition-all">
+                Tailor Resume
+            </button>
+</div>
+</aside>
+<script>
+        // Simple drag-and-drop interactivity
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('fileInput');
+
+        dropzone.addEventListener('click', () => fileInput.click());
+
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('bg-primary-container/10');
+            dropzone.classList.add('border-primary');
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('bg-primary-container/10');
+            dropzone.classList.remove('border-primary');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('bg-primary-container/10');
+            dropzone.classList.remove('border-primary');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileUpload(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileUpload(e.target.files[0]);
+            }
+        });
+
+        function handleFileUpload(file) {
+            // Visual feedback for upload
+            const h3 = dropzone.querySelector('h3');
+            const p = dropzone.querySelector('p');
+            const icon = dropzone.querySelector('.material-symbols-outlined');
+            
+            icon.innerText = 'check_circle';
+            icon.classList.remove('text-primary');
+            icon.classList.add('text-secondary');
+            h3.innerText = 'Resume Received';
+            p.innerText = file.name;
+        }
+
+        // Floating particle effect for atmosphere
+        const createParticle = () => {
+            const particle = document.createElement('div');
+            particle.className = 'absolute pointer-events-none rounded-full bg-primary/20 blur-xl';
+            const size = Math.random() * 300 + 100;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+            document.body.appendChild(particle);
+
+            let posX = parseFloat(particle.style.left);
+            let posY = parseFloat(particle.style.top);
+            let velX = (Math.random() - 0.5) * 0.05;
+            let velY = (Math.random() - 0.5) * 0.05;
+
+            const animate = () => {
+                posX += velX;
+                posY += velY;
+                if (posX < 0 || posX > 100) velX *= -1;
+                if (posY < 0 || posY > 100) velY *= -1;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                requestAnimationFrame(animate);
+            };
+            animate();
+        };
+
+        for (let i = 0; i < 3; i++) createParticle();
+    </script>
+</body></html>

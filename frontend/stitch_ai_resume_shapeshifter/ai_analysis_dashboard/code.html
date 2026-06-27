@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Analysis Dashboard | Resume Shapeshifter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=Inter:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#0b1326",
+                    "on-primary-fixed": "#0f0069",
+                    "primary-container": "#4f46e5",
+                    "error-container": "#93000a",
+                    "on-primary": "#1d00a5",
+                    "on-secondary-fixed-variant": "#004c6e",
+                    "surface-container-lowest": "#060e20",
+                    "outline": "#918fa1",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "on-background": "#dae2fd",
+                    "outline-variant": "#464555",
+                    "primary-fixed": "#e2dfff",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-bright": "#31394d",
+                    "on-secondary-fixed": "#001e2f",
+                    "on-surface-variant": "#c7c4d8",
+                    "tertiary-fixed": "#ffdbcc",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "error": "#ffb4ab",
+                    "tertiary": "#ffb695",
+                    "on-tertiary": "#571f00",
+                    "on-surface": "#dae2fd",
+                    "tertiary-container": "#a44100",
+                    "on-secondary-container": "#00344e",
+                    "inverse-surface": "#dae2fd",
+                    "inverse-primary": "#4d44e3",
+                    "on-tertiary-container": "#ffd2be",
+                    "surface-dim": "#0b1326",
+                    "surface-container-low": "#131b2e",
+                    "primary": "#c3c0ff",
+                    "secondary-container": "#00a2e6",
+                    "background": "#0b1326",
+                    "surface-variant": "#2d3449",
+                    "surface-container": "#171f33",
+                    "inverse-on-surface": "#283044",
+                    "on-error-container": "#ffdad6",
+                    "secondary": "#89ceff",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "on-primary-container": "#dad7ff",
+                    "on-secondary": "#00344d",
+                    "surface-tint": "#c3c0ff",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "secondary-fixed": "#c9e6ff",
+                    "surface-container-highest": "#2d3449",
+                    "secondary-fixed-dim": "#89ceff",
+                    "surface-container-high": "#222a3d",
+                    "on-error": "#690005"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "2.5rem",
+                    "margin-desktop": "48px",
+                    "xl": "4rem",
+                    "xs": "0.5rem",
+                    "md": "1.5rem",
+                    "base": "4px",
+                    "sm": "1rem",
+                    "gutter": "24px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Outfit"],
+                    "caption": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-md": ["Outfit"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Outfit"],
+                    "headline-lg-mobile": ["Outfit"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(23, 31, 51, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #171f33 25%, #2d3449 50%, #171f33 75%);
+            background-size: 200% 100%;
+            animation: skeleton-loading 1.5s infinite linear;
+        }
+        @keyframes skeleton-loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 1s ease-in-out;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .ai-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .ai-shimmer::after {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(195, 192, 255, 0.05), transparent);
+            transform: rotate(45deg);
+            animation: shimmer-flow 3s infinite;
+        }
+        @keyframes shimmer-flow {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/10 shadow-sm">
+<div class="flex justify-between items-center h-16 px-margin-desktop max-w-full mx-auto">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">Resume Shapeshifter</span>
+<nav class="hidden md:flex gap-md ml-lg">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Dashboard</a>
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1" href="#">AI Analysis</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Templates</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">Profile</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm">
+<button class="p-xs text-on-surface-variant hover:bg-primary/5 transition-all duration-300 rounded-full active:scale-95">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-primary/5 transition-all duration-300 rounded-full active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A high-quality professional portrait of a software engineer in a modern office environment, soft cinematic lighting, shallow depth of field, corporate but approachable aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuATimEv8nHnOvEtAfg7d9E2y3B-NxqbqMtBzgnMna0tbSX5Acfat3P5fPdCtPoKDrbjOpQkkr69KXaJsgJsf2OgoRUVFonm3SCL6jG1TaTeQOGeu9EY3_Tao9voDrFwCaLmekMlDjzGR2hzjNUAKlYE5fm0Wr95hsG-iYJ9mUXY6VG3Qhfw3A9_b-3ZXdxEsuF1dDF7Yja8fOqmie9j5z30O6EqCdro_HjUYKUSPwbo8qgf0OOYG4YApWWLNHOAL2DqeiUNMmhPZBM"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Sidebar (SideNavBar Implementation) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low/60 dark:bg-surface-container-low/60 backdrop-blur-xl border-r border-white/10 shadow-xl hidden lg:flex flex-col z-40 pt-16">
+<div class="p-md border-b border-white/5">
+<h2 class="font-label-md text-label-md text-primary uppercase tracking-widest">Shapeshift Workspace</h2>
+<p class="text-caption font-caption text-on-surface-variant">Elite Tier Plan</p>
+</div>
+<nav class="flex flex-col gap-xs py-md">
+<a class="flex items-center gap-sm py-sm px-md mx-2 rounded-lg text-on-surface-variant hover:bg-surface-variant/30 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-label-md text-label-md">Editor</span>
+</a>
+<a class="flex items-center gap-sm py-sm px-md mx-2 rounded-lg bg-primary-container text-on-primary-container transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-md text-label-md">AI Analysis</span>
+</a>
+<a class="flex items-center gap-sm py-sm px-md mx-2 rounded-lg text-on-surface-variant hover:bg-surface-variant/30 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md text-label-md">Job Match</span>
+</a>
+<a class="flex items-center gap-sm py-sm px-md mx-2 rounded-lg text-on-surface-variant hover:bg-surface-variant/30 transition-all hover:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">download</span>
+<span class="font-label-md text-label-md">Export</span>
+</a>
+</nav>
+<div class="mt-auto p-md">
+<button class="w-full py-sm bg-primary text-on-primary font-label-md text-label-md rounded-lg shadow-lg hover:brightness-110 active:scale-95 transition-all">
+                Tailor Resume
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 pt-24 px-margin-mobile md:px-margin-desktop pb-xl min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<div class="mb-lg flex flex-col md:flex-row md:items-end justify-between gap-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Match Intelligence</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Deep analysis complete. Your profile has high compatibility for the <span class="text-secondary font-bold">Senior Fullstack Engineer</span> position at Google Cloud.</p>
+</div>
+<div class="flex gap-sm">
+<button class="px-md py-sm glass-panel text-on-surface rounded-lg hover:bg-white/5 transition-colors flex items-center gap-xs">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                        Re-scan
+                    </button>
+<button class="px-md py-sm bg-primary-container text-on-primary-container rounded-lg shadow-md hover:shadow-primary/20 transition-all active:scale-95">
+                        Apply Now
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Score Dial Card -->
+<div class="md:col-span-4 glass-panel rounded-xl p-lg flex flex-col items-center justify-center text-center ai-shimmer">
+<div class="relative w-48 h-48 mb-md">
+<svg class="w-full h-full" viewbox="0 0 100 100">
+<circle class="text-surface-variant" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary progress-ring__circle" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="37.68" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-display-lg text-secondary">85%</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Match Score</span>
+</div>
+</div>
+<div class="flex items-center gap-xs bg-secondary/10 text-secondary px-sm py-xs rounded-full border border-secondary/20">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-caption font-caption font-bold">High Potential</span>
+</div>
+</div>
+<!-- Missing Skills Section -->
+<div class="md:col-span-8 glass-panel rounded-xl p-lg">
+<div class="flex items-center justify-between mb-md">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">dynamic_form</span>
+                            Missing Skills
+                        </h3>
+<span class="text-caption font-caption text-on-surface-variant italic">Detected in JD but missing in Resume</span>
+</div>
+<div class="flex flex-wrap gap-sm">
+<!-- Pill Tags -->
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container rounded-full border border-outline-variant hover:border-primary/50 transition-all cursor-pointer group">
+<span class="font-label-md text-label-md">React</span>
+<span class="material-symbols-outlined text-[16px] text-primary opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container rounded-full border border-outline-variant hover:border-primary/50 transition-all cursor-pointer group">
+<span class="font-label-md text-label-md">Kubernetes</span>
+<span class="material-symbols-outlined text-[16px] text-primary opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container rounded-full border border-outline-variant hover:border-primary/50 transition-all cursor-pointer group">
+<span class="font-label-md text-label-md">GraphQL</span>
+<span class="material-symbols-outlined text-[16px] text-primary opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container rounded-full border border-outline-variant hover:border-primary/50 transition-all cursor-pointer group">
+<span class="font-label-md text-label-md">Cloud Architecture</span>
+<span class="material-symbols-outlined text-[16px] text-primary opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container rounded-full border border-outline-variant hover:border-primary/50 transition-all cursor-pointer group">
+<span class="font-label-md text-label-md">Redis</span>
+<span class="material-symbols-outlined text-[16px] text-primary opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+<div class="flex items-center gap-xs px-md py-sm bg-surface-container rounded-full border border-outline-variant hover:border-primary/50 transition-all cursor-pointer group">
+<span class="font-label-md text-label-md">CI/CD Pipelines</span>
+<span class="material-symbols-outlined text-[16px] text-primary opacity-0 group-hover:opacity-100 transition-opacity">add_circle</span>
+</div>
+</div>
+<div class="mt-lg p-md bg-primary/5 border border-primary/20 rounded-lg flex items-center justify-between">
+<p class="text-body-md text-on-surface">AI can auto-generate experience bullets for these skills based on your projects.</p>
+<button class="text-primary font-label-md text-label-md underline hover:text-primary-fixed transition-colors">Start Auto-Fill</button>
+</div>
+</div>
+<!-- Experience Gaps Section -->
+<div class="md:col-span-7 glass-panel rounded-xl p-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-tertiary">warning</span>
+                        Experience Gaps
+                    </h3>
+<div class="space-y-md">
+<div class="flex gap-md p-md bg-surface-container-high rounded-lg border-l-4 border-tertiary">
+<span class="material-symbols-outlined text-tertiary">info</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Tenure Shortfall</h4>
+<p class="text-caption font-caption text-on-surface-variant">The JD asks for 8+ years, you have 6.4 years of documented professional experience.</p>
+</div>
+</div>
+<div class="flex gap-md p-md bg-surface-container-high rounded-lg border-l-4 border-error">
+<span class="material-symbols-outlined text-error">error</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Leadership Evidence</h4>
+<p class="text-caption font-caption text-on-surface-variant">Missing explicit keywords for 'Mentorship' or 'Team Lead' in your recent roles.</p>
+</div>
+</div>
+<div class="flex gap-md p-md bg-surface-container-high rounded-lg border-l-4 border-secondary">
+<span class="material-symbols-outlined text-secondary">tips_and_updates</span>
+<div>
+<h4 class="font-label-md text-label-md text-on-surface">Industry Match</h4>
+<p class="text-caption font-caption text-on-surface-variant">You have strong Fintech experience, but the role is in Cloud Infrastructure. Use 'Shapeshift' to translate terminology.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Loading State / Secondary Analysis Area -->
+<div class="md:col-span-5 glass-panel rounded-xl p-lg">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-md">Keyword Frequency</h3>
+<div class="space-y-sm">
+<div class="flex items-center gap-md">
+<div class="skeleton h-4 w-24 rounded-full"></div>
+<div class="flex-grow skeleton h-2 rounded-full opacity-40"></div>
+</div>
+<div class="flex items-center gap-md">
+<div class="skeleton h-4 w-32 rounded-full"></div>
+<div class="flex-grow skeleton h-2 rounded-full opacity-40"></div>
+</div>
+<div class="flex items-center gap-md">
+<div class="skeleton h-4 w-16 rounded-full"></div>
+<div class="flex-grow skeleton h-2 rounded-full opacity-40"></div>
+</div>
+<div class="flex items-center gap-md">
+<div class="skeleton h-4 w-28 rounded-full"></div>
+<div class="flex-grow skeleton h-2 rounded-full opacity-40"></div>
+</div>
+<div class="flex items-center gap-md">
+<div class="skeleton h-4 w-20 rounded-full"></div>
+<div class="flex-grow skeleton h-2 rounded-full opacity-40"></div>
+</div>
+</div>
+<div class="mt-lg pt-lg border-t border-white/10">
+<h4 class="font-label-md text-label-md text-on-surface mb-sm">Competitor Benchmark</h4>
+<div class="flex justify-between items-center mb-xs">
+<span class="text-caption font-caption text-on-surface-variant">Your Rank</span>
+<span class="text-caption font-caption text-primary">Top 15%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[85%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Suggestion Footer Card -->
+<div class="mt-gutter glass-panel rounded-xl p-lg flex flex-col md:flex-row items-center gap-lg">
+<div class="w-16 h-16 rounded-xl bg-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-primary-container text-[32px]">auto_fix_high</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-xs">AI Optimization Strategy</h3>
+<p class="text-body-md text-on-surface-variant">We've identified 4 high-impact phrasing adjustments that could boost your score to <span class="text-secondary font-bold">94%</span>. Ready to apply these changes?</p>
+</div>
+<button class="px-xl py-md bg-secondary text-on-secondary font-bold rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition-all">
+                    Generate Optimized Version
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-lg bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/20">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-md">
+<span class="font-headline-md text-headline-md text-on-surface">Resume Shapeshifter</span>
+<div class="flex gap-md">
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary hover:underline transition-all cursor-pointer" href="#">Privacy Policy</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary hover:underline transition-all cursor-pointer" href="#">Terms of Service</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary hover:underline transition-all cursor-pointer" href="#">Help Center</a>
+<a class="font-caption text-caption text-on-surface-variant hover:text-primary hover:underline transition-all cursor-pointer" href="#">API Documentation</a>
+</div>
+<p class="font-caption text-caption text-on-surface-variant">© 2024 Resume Shapeshifter AI. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        // Simple micro-interaction for pill tags
+        document.querySelectorAll('.flex.items-center.gap-xs.px-md.py-sm.bg-surface-container').forEach(pill => {
+            pill.addEventListener('click', () => {
+                pill.style.borderColor = '#c3c0ff';
+                pill.style.backgroundColor = 'rgba(195, 192, 255, 0.1)';
+                const icon = pill.querySelector('.material-symbols-outlined');
+                if(icon) {
+                    icon.textContent = 'check_circle';
+                    icon.style.opacity = '1';
+                }
+            });
+        });
+    </script>
+</body></html>
