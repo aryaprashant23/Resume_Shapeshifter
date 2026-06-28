@@ -1,5 +1,7 @@
 # Resume Shapeshifter
 
+**Live Demo:** [https://resume-shapeshifter-six.vercel.app/](https://resume-shapeshifter-six.vercel.app/)
+
 Resume Shapeshifter is an AI-powered resume tailoring application that optimizes a user's existing resume for a specific Job Description (JD). It leverages the Groq LLM API to intelligently analyze the resume against job requirements and generate a tailored, ATS-friendly version without creating fake experience.
 
 ## Project Structure
